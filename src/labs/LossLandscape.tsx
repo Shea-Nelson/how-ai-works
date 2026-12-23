@@ -74,9 +74,9 @@ function Scene({
 }) {
   const reduced = useReducedMotion()
   const live = useRef(marble)
-  live.current = marble
 
   useFrame(() => {
+    live.current = marble
     if (!playing || reduced) return
     const { dx, dz } = grad(live.current.x, live.current.z)
     let x = live.current.x - lr * dx
