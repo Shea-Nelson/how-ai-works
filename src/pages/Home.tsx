@@ -1,0 +1,81 @@
+import { useEffect, useRef } from 'react'
+import { Link } from 'react-router-dom'
+import { chapters } from '../data/chapters'
+import { glossary } from '../data/glossary'
+import { pioneers } from '../data/pioneers'
+import { HeroConstellation } from '../labs/HeroConstellation'
+import { fadeIn } from '../lib/motion'
+import { useReducedMotion } from '../hooks/useReducedMotion'
+
+export function Home() {
+  const reduced = useReducedMotion()
+  const ref = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    if (ref.current) fadeIn(ref.current.querySelectorAll('.reveal'), reduced)
+  }, [reduced])
+
+  return (
+    <div className="page" ref={ref}>
+      <section className="hero">
+        <div className="hero-copy reveal">
+          <p className="kicker">Hall 00 · A living exhibit</p>
+          <h1>How AI began, and how it actually works.</h1>
+          <p className="lead">
+            Start with a single artificial neuron. Leave knowing why a transformer can read a sentence, why scale changed
+            the field, and which people made each leap. This is a history museum and a technical textbook in one path.
+          </p>
+          <div className="hero-actions">
+            <Link className="btn btn-primary" to="/chapter/1-origins">
+              Enter Chapter 1
+            </Link>
+            <Link className="btn" to="/glossary">
+              Open the glossary
+            </Link>
+            <Link className="btn" to="/pioneers">
+              Meet the pioneers
+            </Link>
+          </div>
+        </div>
+        <div className="reveal">
+          <HeroConstellation />
+        </div>
+      </section>
+
+      <section className="section reveal">
+        <p className="kicker">Progressive path</p>
+        <h2>Five halls, from intuition to frontier systems.</h2>
+        <p className="lead">
+          Each chapter moves from a simple picture, to the people who built it, to the terms that still run modern
+          systems, to a lab you can touch.
+        </p>
+        <div className="path">
+          {chapters.map((chapter) => (
+            <Link key={chapter.id} className="path-item" to={chapter.path}>
+              <span className="path-index">{chapter.number}</span>
+              <span>
+                <h3>{chapter.title}</h3>
+                <p>{chapter.summary}</p>
+              </span>
+              <span>
+                <span className="badge">{chapter.difficulty}</span>
+                <span className="badge">{chapter.minutes} min</span>
+                <span className="badge">{chapter.years}</span>
+              </span>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      <section className="section reveal">
+        <p className="kicker">Reference rooms</p>
+        <h2>Look up a term or a life without losing the thread.</h2>
+        <p>
+          The glossary holds {glossary.length} terms with intuition, mechanics, creators, and a criticality rating.
+          The pioneers directory holds {pioneers.length} profiles, from McCulloch and Pitts to the transformer authors
+          and alignment researchers.
+        </p>
+      </section>
+    </div>
+  )
+}
