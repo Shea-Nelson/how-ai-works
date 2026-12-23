@@ -1,0 +1,117 @@
+import { BioCard } from '../components/BioCard'
+import { ChapterShell, chapterNav } from '../components/ChapterShell'
+import { TermBlock } from '../components/TermBlock'
+import { TermPill } from '../components/TermPill'
+import { AttentionVisualizer } from '../labs/AttentionVisualizer'
+import { TransformerBlock3D } from '../labs/TransformerBlock3D'
+
+const TERMS = [
+  'tokenization',
+  'embedding-matrix',
+  'positional-encoding',
+  'self-attention',
+  'qkv',
+  'scaled-dot-product',
+  'multi-head-attention',
+  'residual-connections',
+  'layer-normalization',
+  'ffn',
+  'encoder-decoder',
+  'autoregressive',
+  'context-window',
+]
+
+export function Chapter4() {
+  const nav = chapterNav('4')
+  return (
+    <ChapterShell
+      kicker="Chapter 04 · 2014–2017 · Flagship"
+      title="The Transformer Revolution"
+      lead="Attention let a decoder look back at every encoder state. The transformer then threw away recurrence entirely. Parallel attention unlocked the LLM era."
+      badges={['Deep Architecture', '32 min', 'Attention']}
+      toc={[
+        { id: 'intuition', label: 'Intuition' },
+        { id: 'history', label: 'History' },
+        { id: 'terms', label: 'Terms' },
+        { id: 'lab-attention', label: 'Attention lab' },
+        { id: 'lab-block', label: '3D block' },
+        { id: 'integral', label: 'Why it lasts' },
+      ]}
+      {...nav}
+    >
+      <section className="section prose reveal" id="intuition">
+        <h2>Intuition: every word asks the rest of the sentence a question.</h2>
+        <p>
+          An RNN reads left to right and squeezes history into one hidden state. That bottleneck forgets, and it cannot
+          use a GPU’s full width because step t waits for step t−1. <TermPill id="self-attention" /> lets every token
+          look at every other token at once.
+        </p>
+        <p>
+          The lookup uses <TermPill id="qkv" />. The math is <TermPill id="scaled-dot-product" />. Several heads run in
+          parallel as <TermPill id="multi-head-attention" />. Text arrives as <TermPill id="tokenization" />, becomes
+          vectors in an <TermPill id="embedding-matrix" />, and receives <TermPill id="positional-encoding" /> so order
+          survives.
+        </p>
+      </section>
+
+      <section className="section reveal" id="history">
+        <h2>History and creators</h2>
+        <p className="prose">
+          In 2014 Bahdanau, Cho, and Bengio added attention to neural translation so the decoder was not trapped behind a
+          single sentence vector. In 2017 Vaswani, Shazeer, Parmar, Uszkoreit, Jones, Gomez, Kaiser, and Polosukhin
+          published “Attention Is All You Need.” They kept attention, dropped recurrence, and showed that a fully
+          parallel architecture could beat RNN translators.
+        </p>
+        <BioCard id="bahdanau" />
+        <BioCard id="bengio" />
+        <BioCard id="vaswani" />
+        <BioCard id="shazeer" />
+        <BioCard id="parmar" />
+        <BioCard id="uszkoreit" />
+        <BioCard id="llion-jones" />
+        <BioCard id="gomez" />
+        <BioCard id="kaiser" />
+        <BioCard id="polosukhin" />
+        <div className="callout">
+          <strong>The parallelization wall. </strong>
+          LSTMs were accurate and slow to train on long sequences because recurrence is sequential. Transformers turned
+          sequence mixing into matrix multiplies. Hardware that already loved matrix multiplies suddenly loved language
+          models.
+        </div>
+      </section>
+
+      <section className="section reveal" id="terms">
+        <h2>Terms in deep detail</h2>
+        <p className="prose">
+          Each component below is load-bearing. The lab after this section lets you remove the mystery by clicking the
+          stack itself.
+        </p>
+        {TERMS.map((id) => (
+          <TermBlock key={id} id={id} />
+        ))}
+        <div className="callout">
+          <strong>What fails if you remove a piece. </strong>
+          No tokenizer: no discrete input. No embeddings: ids have no geometry. No positions: order vanishes. No
+          attention: tokens cannot share context. No residuals or LayerNorm: deep stacks destabilize. No FFN: the block
+          mixes but barely computes. No causal mask: a decoder cheats by seeing the future. No context window large
+          enough: the prompt falls off the edge.
+        </div>
+      </section>
+
+      <section className="section reveal">
+        <h2>Labs: watch attention, then explode the block.</h2>
+        <AttentionVisualizer />
+        <TransformerBlock3D />
+      </section>
+
+      <section className="section prose reveal" id="integral">
+        <h2>Why this is still integral</h2>
+        <p>
+          GPT, BERT, modern multimodal models, and most reasoning systems are transformers or close descendants. The 2017
+          paper is not a historical curiosity. It is the floor plan of the current industry. Later chapters add scale,
+          alignment, and tools; they do not replace this floor plan.
+        </p>
+      </section>
+    </ChapterShell>
+  )
+}
