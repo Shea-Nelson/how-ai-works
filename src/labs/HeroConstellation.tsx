@@ -17,6 +17,7 @@ function eraCount(year: number) {
 }
 
 function eraLabel(year: number) {
+  if (year < 1943) return '1843 · Lovelace: machines that manipulate symbols'
   if (year < 1956) return '1943 · a single McCulloch–Pitts neuron'
   if (year < 1969) return '1958 · Rosenblatt’s perceptron with sensory inputs'
   if (year < 1986) return '1969 · winter, a sparse surviving network'
@@ -120,7 +121,7 @@ export function HeroConstellation() {
           <input
             id="era-scrub"
             type="range"
-            min={1943}
+            min={1843}
             max={2026}
             value={year}
             onChange={(event) => setYear(Number(event.target.value))}

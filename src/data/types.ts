@@ -16,6 +16,11 @@ export type GlossaryTerm = {
   criticality: Criticality
 }
 
+export type PioneerLink = {
+  label: string
+  href: string
+}
+
 export type Pioneer = {
   id: string
   name: string
@@ -25,6 +30,7 @@ export type Pioneer = {
   role: string
   bio: string
   papers: string[]
+  links?: PioneerLink[]
   terms: string[]
 }
 

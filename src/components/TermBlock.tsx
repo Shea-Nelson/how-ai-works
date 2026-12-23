@@ -1,4 +1,10 @@
 import { glossaryById } from '../data/glossary'
+import { attentionPaperLinks } from '../data/papers'
+import { PaperLinks } from './PaperLinks'
+
+function citesTransformerPaper(creators: string) {
+  return creators.includes('Polosukhin') || creators.includes('Vaswani')
+}
 
 export function TermBlock({ id }: { id: string }) {
   const term = glossaryById[id]
@@ -23,6 +29,13 @@ export function TermBlock({ id }: { id: string }) {
         <strong>How integral it is to AI. </strong>
         {term.integral} {term.without}
       </p>
+      {citesTransformerPaper(term.creators) ? (
+        <p>
+          <strong>Original paper. </strong>
+          Attention Is All You Need (2017), eight equal authors.
+          <PaperLinks links={attentionPaperLinks} />
+        </p>
+      ) : null}
     </section>
   )
 }

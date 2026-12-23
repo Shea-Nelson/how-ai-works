@@ -612,6 +612,26 @@ code,
   color: var(--gold);
 }
 
+.paper-links {
+  margin-top: 14px;
+}
+
+.author-spotlight {
+  display: grid;
+  gap: 8px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.author-spotlight li {
+  color: var(--text-2);
+}
+
+.author-spotlight strong {
+  color: var(--text);
+}
+
 .drawer-backdrop {
   position: fixed;
   inset: 0;

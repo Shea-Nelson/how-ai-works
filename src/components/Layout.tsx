@@ -76,7 +76,7 @@ export function Layout({ children }: { children: ReactNode }) {
       </main>
       <footer className="site-footer">
         <div className="footer-inner">
-          <p>A living museum of AI history and mechanics, from 1943 neurons to 2026 agents.</p>
+          <p>A living museum of AI history and mechanics, from Lovelace’s 1843 notes to 2026 agents.</p>
           <p>Illustrative labs teach the ideas. They are not production models.</p>
         </div>
       </footer>

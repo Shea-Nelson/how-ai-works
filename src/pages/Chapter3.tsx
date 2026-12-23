@@ -52,11 +52,14 @@ export function Chapter3() {
         <p className="prose">
           Fei-Fei Li’s ImageNet gave vision a mountain of labeled examples. AlexNet, trained by Krizhevsky, Sutskever, and
           Hinton on GPUs, won the 2012 contest by a margin that ended the hand-feature era. Word2Vec made embedding
-          arithmetic famous. GANs made generation vivid. AlphaGo made reinforcement learning a public event.
+          arithmetic famous. GANs made generation vivid. AlphaGo made reinforcement learning a public event. Hinton,
+          LeCun, and Bengio’s long defense of deep nets was the research climate that made 2012 possible.
         </p>
         <BioCard id="fei-fei-li" />
+        <BioCard id="hinton" />
         <BioCard id="krizhevsky" />
         <BioCard id="sutskever" />
+        <BioCard id="lecun" />
         <BioCard id="mikolov" />
         <BioCard id="goodfellow" />
         <BioCard id="hassabis" />
