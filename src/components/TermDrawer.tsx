@@ -1,5 +1,7 @@
 import { Link } from 'react-router-dom'
+import { attentionPaperLinks } from '../data/papers'
 import { useTerms } from '../context/TermContext'
+import { PaperLinks } from './PaperLinks'
 
 export function TermDrawer() {
   const { term, closeTerm } = useTerms()
@@ -27,6 +29,13 @@ export function TermDrawer() {
           <strong>What breaks without it. </strong>
           {term.without}
         </div>
+        {term.creators.includes('Polosukhin') || term.creators.includes('Vaswani') ? (
+          <p>
+            <strong>Original paper. </strong>
+            Attention Is All You Need (2017).
+            <PaperLinks links={attentionPaperLinks} />
+          </p>
+        ) : null}
         <p>
           <Link
             to={term.chapterPath}

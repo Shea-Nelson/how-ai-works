@@ -2,6 +2,38 @@ import type { GlossaryTerm } from './types'
 
 export const glossary: GlossaryTerm[] = [
   {
+    id: 'lovelace-objection',
+    name: 'Lovelace’s Objection',
+    category: 'History',
+    chapter: 'The Spark of AI',
+    chapterPath: '/chapter/1-origins',
+    year: '1843',
+    creators: 'Ada Lovelace; named and answered by Alan Turing in 1950',
+    intuition: 'A machine only does what we know how to order it to perform. It does not originate.',
+    technical:
+      'In Note G of her 1843 Notes on the Analytical Engine, Lovelace wrote that the Engine “has no pretensions whatever to originate anything. It can do whatever we know how to order it to perform.” Turing quoted this in Computing Machinery and Intelligence as Lady Lovelace’s Objection. He replied that machines already surprise their programmers, that a universal computer could imitate a learning machine, and that originality is hard to certify even in people.',
+    why: 'It is the first clear statement of both the power and the limit of programmed machines, and it still frames arguments about whether a model is “just following instructions.”',
+    integral: 'Modern training is a partial answer: we order the learning procedure, not every later behavior. The objection remains useful whenever fluency is mistaken for independent judgment.',
+    without: 'AI history would skip the first person who saw that computers could manipulate symbols, and the first person who warned against over-claiming what that manipulation meant.',
+    criticality: 'Foundational',
+  },
+  {
+    id: 'turing-test',
+    name: 'Turing Test (Imitation Game)',
+    category: 'History',
+    chapter: 'The Spark of AI',
+    chapterPath: '/chapter/1-origins',
+    year: '1950',
+    creators: 'Alan Turing, Computing Machinery and Intelligence',
+    intuition: 'If a machine’s conversation cannot be told from a person’s, what grounds remain for denying it thought?',
+    technical:
+      'Turing replaced “Can machines think?” with an imitation game: an interrogator exchanges text with a hidden person and a hidden machine. If the interrogator cannot reliably tell them apart, the machine has met an operational criterion for intelligence. The 1950 paper also surveys objections, including Lovelace’s Objection, and sketches learning machines.',
+    why: 'It made machine intelligence a public, testable question instead of a metaphysical slogan.',
+    integral: 'Chat systems are still judged, fairly or not, by whether their replies feel human. The test is a cultural ancestor of today’s conversational evaluations.',
+    without: 'AI would have lacked a shared operational question, and “thinking machine” would have stayed a slogan.',
+    criticality: 'Foundational',
+  },
+  {
     id: 'artificial-neuron',
     name: 'Artificial Neuron',
     category: 'Foundations',
@@ -472,7 +504,7 @@ export const glossary: GlossaryTerm[] = [
     chapter: 'The Transformer Revolution',
     chapterPath: '/chapter/4-transformer',
     year: 'neural LMs; transformers 2017',
-    creators: 'Standard in neural language models; used by Vaswani et al.',
+    creators: 'Standard in neural language models; used by Vaswani, Shazeer, Parmar, Uszkoreit, Jones, Gomez, Kaiser, Polosukhin',
     intuition: 'A giant table that turns each token id into a learned vector.',
     technical:
       'If vocabulary size is V and width is d, the embedding matrix is V × d. Lookup is E[token]. Many models tie input embeddings to the output projection.',
@@ -488,7 +520,7 @@ export const glossary: GlossaryTerm[] = [
     chapter: 'The Transformer Revolution',
     chapterPath: '/chapter/4-transformer',
     year: '2017',
-    creators: 'Vaswani et al.; later RoPE and ALiBi variants',
+    creators: 'Vaswani, Shazeer, Parmar, Uszkoreit, Jones, Gomez, Kaiser, Polosukhin; later RoPE and ALiBi variants',
     intuition: 'A stamp that tells the model where each token sits, because attention itself is order-blind.',
     technical:
       'The original transformer added sine and cosine waves of different frequencies to embeddings. Later models use rotary embeddings that encode relative position inside attention.',
@@ -520,7 +552,7 @@ export const glossary: GlossaryTerm[] = [
     chapter: 'The Transformer Revolution',
     chapterPath: '/chapter/4-transformer',
     year: '2014–2017',
-    creators: 'Bahdanau attention; QKV form in Vaswani et al.',
+    creators: 'Bahdanau attention; QKV form in Vaswani, Shazeer, Parmar, Uszkoreit, Jones, Gomez, Kaiser, Polosukhin',
     intuition: 'A query asks a question, keys advertise what each token offers, values carry the content to mix.',
     technical:
       'Linear maps produce Q, K, and V from token states. Similarity of a query to keys becomes attention weights; those weights average the values.',
@@ -536,7 +568,7 @@ export const glossary: GlossaryTerm[] = [
     chapter: 'The Transformer Revolution',
     chapterPath: '/chapter/4-transformer',
     year: '2017',
-    creators: 'Vaswani et al.',
+    creators: 'Vaswani, Shazeer, Parmar, Uszkoreit, Jones, Gomez, Kaiser, Polosukhin',
     intuition: 'Score tokens by how well queries match keys, soften the scores, then take a weighted blend of values.',
     technical:
       'Attention(Q,K,V) = softmax(QK^T / sqrt(d_k)) V. The square-root scale keeps dot products from growing with dimension and saturating softmax.',
@@ -552,7 +584,7 @@ export const glossary: GlossaryTerm[] = [
     chapter: 'The Transformer Revolution',
     chapterPath: '/chapter/4-transformer',
     year: '2017',
-    creators: 'Vaswani et al.',
+    creators: 'Vaswani, Shazeer, Parmar, Uszkoreit, Jones, Gomez, Kaiser, Polosukhin',
     intuition: 'Run several attention lookups in parallel so one head can track syntax while another tracks coreference.',
     technical:
       'Heads project into smaller subspaces, attend independently, then concatenate and mix. Different heads specialize, though not always as cleanly as textbook diagrams suggest.',
@@ -600,7 +632,7 @@ export const glossary: GlossaryTerm[] = [
     chapter: 'The Transformer Revolution',
     chapterPath: '/chapter/4-transformer',
     year: '2017',
-    creators: 'Vaswani et al.',
+    creators: 'Vaswani, Shazeer, Parmar, Uszkoreit, Jones, Gomez, Kaiser, Polosukhin',
     intuition: 'After tokens share information, each position thinks privately through a small MLP.',
     technical:
       'The FFN expands width, applies a nonlinearity, then projects back: typically W2 σ(W1 x). It holds much of the model’s parameters and stores factual associations.',
@@ -616,7 +648,7 @@ export const glossary: GlossaryTerm[] = [
     chapter: 'The Transformer Revolution',
     chapterPath: '/chapter/4-transformer',
     year: '2017',
-    creators: 'Vaswani et al.; BERT later encoder-only; GPT decoder-only',
+    creators: 'Vaswani, Shazeer, Parmar, Uszkoreit, Jones, Gomez, Kaiser, Polosukhin; BERT later encoder-only; GPT decoder-only',
     intuition: 'Encoders read the whole input at once; decoders write output one step at a time, looking only backward.',
     technical:
       'The original transformer used an encoder for the source sentence and a decoder with masked self-attention plus cross-attention. BERT kept the encoder. GPT kept a causal decoder.',

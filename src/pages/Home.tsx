@@ -72,8 +72,8 @@ export function Home() {
         <h2>Look up a term or a life without losing the thread.</h2>
         <p>
           The glossary holds {glossary.length} terms with intuition, mechanics, creators, and a criticality rating.
-          The pioneers directory holds {pioneers.length} profiles, from McCulloch and Pitts to the transformer authors
-          and alignment researchers.
+          The pioneers directory holds {pioneers.length} profiles, from Ada Lovelace and Alan Turing to the eight equal
+          authors of Attention Is All You Need and later alignment researchers.
         </p>
       </section>
     </div>

@@ -6,10 +6,10 @@ export const chapters: ChapterMeta[] = [
     path: '/chapter/1-origins',
     number: '01',
     title: 'The Spark of AI',
-    years: '1943–1969',
+    years: '1843–1969',
     difficulty: 'Beginner',
-    minutes: 22,
-    summary: 'Logic, neurons, Turing’s question, Dartmouth, and the perceptron that could not solve XOR.',
+    minutes: 26,
+    summary: 'Lovelace’s notes, Turing’s question, Dartmouth, neurons, and the perceptron that could not solve XOR.',
   },
   {
     id: '2',

@@ -8,11 +8,11 @@ Live site: [https://shea-nelson.github.io/how-ai-works/](https://shea-nelson.git
 
 The site starts with a single artificial neuron and builds, chapter by chapter, to transformers, scaling, diffusion, alignment, and agents. Each chapter moves from intuition to creators, then to terms, an interactive lab, and why the idea still matters.
 
-- **Roadmap** with a 3D neural constellation you can scrub from 1943 to 2026
+- **Roadmap** with a 3D neural constellation you can scrub from 1843 to 2026
 - **Five chapters** covering origins, learning, deep learning, transformers, and modern frontiers
 - **Labs**: perceptron playground, 3D loss landscape, embedding explorer, self-attention visualizer, exploded transformer block, token sampler, diffusion stepper
 - **Glossary** of 50+ terms with criticality ratings
-- **Pioneers directory** with biographies and papers
+- **Pioneers directory** with biographies and papers, from Ada Lovelace to the eight equal authors of *Attention Is All You Need*
 
 ## Local development
 

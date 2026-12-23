@@ -1,7 +1,10 @@
 import { BioCard } from '../components/BioCard'
 import { ChapterShell, chapterNav } from '../components/ChapterShell'
+import { AttentionPaperCallout } from '../components/PaperCallout'
+import { PaperLinks } from '../components/PaperLinks'
 import { TermBlock } from '../components/TermBlock'
 import { TermPill } from '../components/TermPill'
+import { attentionPaperLinks } from '../data/papers'
 import { AttentionVisualizer } from '../labs/AttentionVisualizer'
 import { TransformerBlock3D } from '../labs/TransformerBlock3D'
 
@@ -32,6 +35,7 @@ export function Chapter4() {
       toc={[
         { id: 'intuition', label: 'Intuition' },
         { id: 'history', label: 'History' },
+        { id: 'paper', label: 'The paper' },
         { id: 'terms', label: 'Terms' },
         { id: 'lab-attention', label: 'Attention lab' },
         { id: 'lab-block', label: '3D block' },
@@ -58,10 +62,12 @@ export function Chapter4() {
         <h2>History and creators</h2>
         <p className="prose">
           In 2014 Bahdanau, Cho, and Bengio added attention to neural translation so the decoder was not trapped behind a
-          single sentence vector. In 2017 Vaswani, Shazeer, Parmar, Uszkoreit, Jones, Gomez, Kaiser, and Polosukhin
-          published “Attention Is All You Need.” They kept attention, dropped recurrence, and showed that a fully
-          parallel architecture could beat RNN translators.
+          single sentence vector. In 2017 Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan
+          N. Gomez, Łukasz Kaiser, and Illia Polosukhin published “Attention Is All You Need.” All eight are equal
+          contributors; the paper’s footnote says the listing order is random. They kept attention, dropped recurrence,
+          and showed that a fully parallel architecture could beat RNN translators.
         </p>
+        <AttentionPaperCallout id="paper" />
         <BioCard id="bahdanau" />
         <BioCard id="bengio" />
         <BioCard id="vaswani" />
@@ -72,6 +78,14 @@ export function Chapter4() {
         <BioCard id="gomez" />
         <BioCard id="kaiser" />
         <BioCard id="polosukhin" />
+        <div className="callout">
+          <strong>What each author is credited with. </strong>
+          The paper’s footnote is unusually specific. Jakob proposed replacing RNNs with self-attention. Ashish, with
+          Illia, designed and implemented the first Transformer models. Noam proposed scaled dot-product attention,
+          multi-head attention, and the parameter-free position representation. Niki designed, implemented, tuned, and
+          evaluated model variants. Llion wrote the initial codebase and handled efficient inference and visualizations.
+          Łukasz and Aidan built Tensor2Tensor, replacing the earlier codebase and speeding up the research.
+        </div>
         <div className="callout">
           <strong>The parallelization wall. </strong>
           LSTMs were accurate and slow to train on long sequences because recurrence is sequential. Transformers turned
@@ -111,6 +125,12 @@ export function Chapter4() {
           paper is not a historical curiosity. It is the floor plan of the current industry. Later chapters add scale,
           alignment, and tools; they do not replace this floor plan.
         </p>
+        <div className="callout" id="references">
+          <strong>References. </strong>
+          Vaswani, Shazeer, Parmar, Uszkoreit, Jones, Gomez, Kaiser, and Polosukhin. Attention Is All You Need. NeurIPS
+          2017. arXiv:1706.03762.
+          <PaperLinks links={attentionPaperLinks} primary />
+        </div>
       </section>
     </ChapterShell>
   )

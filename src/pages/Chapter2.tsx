@@ -55,14 +55,25 @@ export function Chapter2() {
         <h2>History and creators</h2>
         <p className="prose">
           Linnainmaa described reverse-mode differentiation in 1970. Werbos applied it to neural nets in 1974. In 1986
-          Rumelhart, Hinton, and Williams showed that backprop could learn internal representations. LeCun’s convolutional
-          nets read digits. Hochreiter diagnosed vanishing gradients; with Schmidhuber he built LSTM memory.
+          Rumelhart, Hinton, and Williams showed that backprop could learn internal representations. Hinton kept neural
+          networks alive through the winters that followed. LeCun’s convolutional nets read digits. Hochreiter diagnosed
+          vanishing gradients; with Schmidhuber he built LSTM memory. Hinton, LeCun, and Bengio later shared the 2018
+          Turing Award for making deep neural networks a critical component of computing.
         </p>
         <BioCard id="linnainmaa" />
         <BioCard id="werbos" />
         <BioCard id="rumelhart-hinton-williams" />
+        <BioCard id="hinton" />
         <BioCard id="lecun" />
+        <BioCard id="bengio" />
         <BioCard id="hochreiter-schmidhuber" />
+        <div className="callout">
+          <strong>The 2018 Turing Award. </strong>
+          Geoffrey Hinton, Yann LeCun, and Yoshua Bengio were cited together “for conceptual and engineering
+          breakthroughs that have made deep neural networks a critical component of computing.” Backpropagation,
+          convolutional networks, and neural language models had survived the winters. The award marked that survival as
+          the foundation of modern AI.
+        </div>
       </section>
 
       <section className="section reveal" id="terms">

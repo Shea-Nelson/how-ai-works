@@ -1,6 +1,8 @@
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
+import { PaperLinks } from '../components/PaperLinks'
 import { glossary, glossaryCategories } from '../data/glossary'
+import { attentionPaperLinks } from '../data/papers'
 import { useTerms } from '../context/TermContext'
 
 export function Glossary() {
@@ -73,6 +75,13 @@ export function Glossary() {
               <strong>What breaks without it. </strong>
               {term.without}
             </div>
+            {term.creators.includes('Polosukhin') || term.creators.includes('Vaswani') ? (
+              <p>
+                <strong>Original paper. </strong>
+                Attention Is All You Need (2017).
+                <PaperLinks links={attentionPaperLinks} />
+              </p>
+            ) : null}
             <p>
               <button type="button" className="btn" onClick={() => openTerm(term.id)}>
                 Quick definition
