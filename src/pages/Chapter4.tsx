@@ -8,6 +8,7 @@ import { TermBlock } from '../components/TermBlock'
 import { TermPill } from '../components/TermPill'
 import { attentionPaperLinks } from '../data/papers'
 import { AttentionVisualizer } from '../labs/AttentionVisualizer'
+import { BpeMergeStepper } from '../labs/BpeMergeStepper'
 
 const TransformerBlock3D = lazy(() =>
   import('../labs/TransformerBlock3D').then((mod) => ({ default: mod.TransformerBlock3D })),
@@ -36,12 +37,13 @@ export function Chapter4() {
       kicker="Chapter 04 · 2014–2017 · Flagship"
       title="The Transformer Revolution"
       lead="Attention let a decoder look back at every encoder state. The transformer then threw away recurrence entirely. Parallel attention unlocked the LLM era."
-      badges={['Deep Architecture', '32 min', 'Attention']}
+      badges={['Deep Architecture', '38 min', 'Attention']}
       toc={[
         { id: 'intuition', label: 'Intuition' },
         { id: 'history', label: 'History' },
         { id: 'paper', label: 'The paper' },
         { id: 'terms', label: 'Terms' },
+        { id: 'lab-bpe', label: 'BPE lab' },
         { id: 'lab-attention', label: 'Attention lab' },
         { id: 'lab-block', label: '3D block' },
         { id: 'integral', label: 'Why it lasts' },
@@ -60,6 +62,12 @@ export function Chapter4() {
           parallel as <TermPill id="multi-head-attention" />. Text arrives as <TermPill id="tokenization" />, becomes
           vectors in an <TermPill id="embedding-matrix" />, and receives <TermPill id="positional-encoding" /> so order
           survives.
+        </p>
+        <p>
+          Context is why the same spelling can change meaning. In “the bank of the river was muddy,” attention lets
+          bank borrow from river and muddy. In “I went to the bank to deposit money,” the same token borrows from
+          deposit and money. Static embeddings from Chapter 3 stored one vector for bank. Self-attention writes a new
+          vector after reading the sentence.
         </p>
       </section>
 
@@ -118,7 +126,14 @@ export function Chapter4() {
       </section>
 
       <section className="section reveal">
-        <h2>Labs: watch attention, then explode the block.</h2>
+        <h2>Labs: merge tokens, watch attention, then explode the block.</h2>
+        <p className="prose">
+          Byte Pair Encoding began in 1994 as Philip Gage’s data-compression algorithm: count adjacent pairs, glue the
+          most frequent pair into a new symbol, and repeat. Neural translation later reused that merge loop to build
+          vocabularies. Step through the merges. With a small budget, a rarer word such as “according” stays split into
+          subwords while frequent pieces glue together.
+        </p>
+        <BpeMergeStepper />
         <AttentionVisualizer />
         <LazyLab label="Loading the transformer block…">
           <TransformerBlock3D />
