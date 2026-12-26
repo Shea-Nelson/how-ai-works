@@ -1,8 +1,13 @@
+import { lazy } from 'react'
 import { BioCard } from '../components/BioCard'
 import { ChapterShell, chapterNav } from '../components/ChapterShell'
+import { LazyLab } from '../components/LazyLab'
 import { TermBlock } from '../components/TermBlock'
 import { TermPill } from '../components/TermPill'
-import { EmbeddingExplorer } from '../labs/EmbeddingExplorer'
+
+const EmbeddingExplorer = lazy(() =>
+  import('../labs/EmbeddingExplorer').then((mod) => ({ default: mod.EmbeddingExplorer })),
+)
 
 const TERMS = [
   'deep-learning',
@@ -79,7 +84,9 @@ export function Chapter3() {
           Orbit the clusters. Run the analogies. The coordinates are pedagogical, but the geometry is the real idea:
           relationships become directions.
         </p>
-        <EmbeddingExplorer />
+        <LazyLab label="Loading the embedding explorer…">
+          <EmbeddingExplorer />
+        </LazyLab>
       </section>
 
       <section className="section prose reveal" id="integral">

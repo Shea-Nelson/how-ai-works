@@ -1,19 +1,18 @@
-import { useEffect, useRef } from 'react'
+import { lazy, useRef } from 'react'
 import { Link } from 'react-router-dom'
+import { LazyLab } from '../components/LazyLab'
 import { chapters } from '../data/chapters'
 import { glossary } from '../data/glossary'
 import { pioneers } from '../data/pioneers'
-import { HeroConstellation } from '../labs/HeroConstellation'
-import { fadeIn } from '../lib/motion'
-import { useReducedMotion } from '../hooks/useReducedMotion'
+import { useReveal } from '../hooks/useReveal'
+
+const HeroConstellation = lazy(() =>
+  import('../labs/HeroConstellation').then((mod) => ({ default: mod.HeroConstellation })),
+)
 
 export function Home() {
-  const reduced = useReducedMotion()
   const ref = useRef<HTMLDivElement>(null)
-
-  useEffect(() => {
-    if (ref.current) fadeIn(ref.current.querySelectorAll('.reveal'), reduced)
-  }, [reduced])
+  useReveal(ref)
 
   return (
     <div className="page" ref={ref}>
@@ -38,7 +37,9 @@ export function Home() {
           </div>
         </div>
         <div className="reveal">
-          <HeroConstellation />
+          <LazyLab framed={false} label="Loading the constellation…">
+            <HeroConstellation />
+          </LazyLab>
         </div>
       </section>
 

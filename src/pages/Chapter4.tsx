@@ -1,12 +1,17 @@
+import { lazy } from 'react'
 import { BioCard } from '../components/BioCard'
 import { ChapterShell, chapterNav } from '../components/ChapterShell'
+import { LazyLab } from '../components/LazyLab'
 import { AttentionPaperCallout } from '../components/PaperCallout'
 import { PaperLinks } from '../components/PaperLinks'
 import { TermBlock } from '../components/TermBlock'
 import { TermPill } from '../components/TermPill'
 import { attentionPaperLinks } from '../data/papers'
 import { AttentionVisualizer } from '../labs/AttentionVisualizer'
-import { TransformerBlock3D } from '../labs/TransformerBlock3D'
+
+const TransformerBlock3D = lazy(() =>
+  import('../labs/TransformerBlock3D').then((mod) => ({ default: mod.TransformerBlock3D })),
+)
 
 const TERMS = [
   'tokenization',
@@ -115,7 +120,9 @@ export function Chapter4() {
       <section className="section reveal">
         <h2>Labs: watch attention, then explode the block.</h2>
         <AttentionVisualizer />
-        <TransformerBlock3D />
+        <LazyLab label="Loading the transformer block…">
+          <TransformerBlock3D />
+        </LazyLab>
       </section>
 
       <section className="section prose reveal" id="integral">

@@ -30,6 +30,6 @@ The Vite `base` is `/how-ai-works/` for GitHub Pages. Routing uses `HashRouter`,
 
 ## GitHub Pages
 
-`.github/workflows/deploy.yml` builds on pushes to `main` and on `workflow_dispatch`. It uses `actions/configure-pages@v5`, `actions/upload-pages-artifact@v3`, and `actions/deploy-pages@v4`.
+`.github/workflows/deploy.yml` runs lint (`oxlint`), typecheck, and build on pull requests, pushes to `main`, and `workflow_dispatch`. Pull requests stop after those checks. Pushes to `main` and manual dispatches then deploy with `actions/configure-pages@v5`, `actions/upload-pages-artifact@v3`, and `actions/deploy-pages@v4`.
 
 In the repository settings, set Pages source to **GitHub Actions**.
