@@ -10,8 +10,8 @@ The site starts with a single artificial neuron and builds, chapter by chapter, 
 
 - **Roadmap** with a 3D neural constellation you can scrub from 1843 to 2026
 - **Five chapters** covering origins, learning, deep learning, transformers, and modern frontiers
-- **Labs**: perceptron playground, 3D loss landscape, embedding explorer, self-attention visualizer, exploded transformer block, token sampler, diffusion stepper
-- **Glossary** of 50+ terms with criticality ratings
+- **Labs**: perceptron playground, Mini ELIZA, 3D loss landscape, embedding explorer, BPE merge stepper, self-attention visualizer, exploded transformer block, token sampler, stateless conversation lab, diffusion stepper
+- **Glossary** of 60+ terms with criticality ratings
 - **Pioneers directory** with biographies and papers, from Ada Lovelace to the eight equal authors of *Attention Is All You Need*
 
 ## Local development

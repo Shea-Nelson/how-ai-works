@@ -8,8 +8,8 @@ export const chapters: ChapterMeta[] = [
     title: 'The Spark of AI',
     years: '1843–1969',
     difficulty: 'Beginner',
-    minutes: 26,
-    summary: 'Lovelace’s notes, Turing’s question, Dartmouth, neurons, and the perceptron that could not solve XOR.',
+    minutes: 36,
+    summary: 'Shannon’s guessing game, Lovelace, Turing, Dartmouth, neurons, rule-based chatbots, and the perceptron that could not solve XOR.',
   },
   {
     id: '2',
@@ -28,8 +28,8 @@ export const chapters: ChapterMeta[] = [
     title: 'The Deep Learning Explosion',
     years: '2009–2016',
     difficulty: 'Advanced',
-    minutes: 24,
-    summary: 'ImageNet, GPUs, embeddings, GANs, and reinforcement learning that beat a Go champion.',
+    minutes: 30,
+    summary: 'ImageNet, GPUs, distributional embeddings, skip-gram training, GANs, and reinforcement learning that beat a Go champion.',
   },
   {
     id: '4',
@@ -38,8 +38,8 @@ export const chapters: ChapterMeta[] = [
     title: 'The Transformer Revolution',
     years: '2014–2017',
     difficulty: 'Deep Architecture',
-    minutes: 32,
-    summary: 'Attention replaces recurrence. Queries, keys, values, and the architecture behind modern LLMs.',
+    minutes: 38,
+    summary: 'Byte pair encoding, contextual meaning, attention, queries, keys, values, and the architecture behind modern LLMs.',
   },
   {
     id: '5',
@@ -48,7 +48,7 @@ export const chapters: ChapterMeta[] = [
     title: 'Modern Frontiers',
     years: '2018–2026',
     difficulty: 'Modern Frontier',
-    minutes: 28,
-    summary: 'Scaling laws, diffusion, alignment, mixture of experts, reasoning, tools, and agents.',
+    minutes: 36,
+    summary: 'Pre-training corpora, scaling laws, diffusion, alignment, stateless chat, tool harnesses, and agents.',
   },
 ]
