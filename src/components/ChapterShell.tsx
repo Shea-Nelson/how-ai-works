@@ -1,8 +1,7 @@
-import { useEffect, useRef, type ReactNode } from 'react'
+import { useRef, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { chapters } from '../data/chapters'
-import { fadeIn } from '../lib/motion'
-import { useReducedMotion } from '../hooks/useReducedMotion'
+import { useReveal } from '../hooks/useReveal'
 
 type TocItem = { id: string; label: string }
 
@@ -25,12 +24,8 @@ export function ChapterShell({
   next?: { to: string; label: string }
   children: ReactNode
 }) {
-  const reduced = useReducedMotion()
   const ref = useRef<HTMLDivElement>(null)
-
-  useEffect(() => {
-    if (ref.current) fadeIn(ref.current.querySelectorAll('.reveal'), reduced)
-  }, [reduced, title])
+  useReveal(ref, title)
 
   return (
     <div className="page chapter-layout" ref={ref}>

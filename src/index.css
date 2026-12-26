@@ -692,6 +692,26 @@ code,
   text-align: center;
 }
 
+.reveal {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .reveal:not(.is-in) {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+
+  .reveal.is-in {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 0.55s cubic-bezier(0.215, 0.61, 0.355, 1),
+      transform 0.55s cubic-bezier(0.215, 0.61, 0.355, 1);
+  }
+}
+
 .token {
   display: inline-flex;
   align-items: center;

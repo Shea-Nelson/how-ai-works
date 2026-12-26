@@ -1,9 +1,12 @@
+import { lazy } from 'react'
 import { BioCard } from '../components/BioCard'
 import { ChapterShell, chapterNav } from '../components/ChapterShell'
+import { LazyLab } from '../components/LazyLab'
 import { TermBlock } from '../components/TermBlock'
 import { TermPill } from '../components/TermPill'
 import { BackpropDiagram } from '../labs/BackpropDiagram'
-import { LossLandscape } from '../labs/LossLandscape'
+
+const LossLandscape = lazy(() => import('../labs/LossLandscape').then((mod) => ({ default: mod.LossLandscape })))
 
 const TERMS = [
   'mlp',
@@ -85,7 +88,9 @@ export function Chapter2() {
 
       <section className="section reveal">
         <h2>Labs: feel the slope, then watch the error travel backward.</h2>
-        <LossLandscape />
+        <LazyLab label="Loading the loss landscape…">
+          <LossLandscape />
+        </LazyLab>
         <BackpropDiagram />
       </section>
 
